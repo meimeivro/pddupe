@@ -2,7 +2,7 @@
 
 | ⚠️ |
 |---|
-| Always use an ALT ACCOUNT! No matter the circumstances, never execute this on your main OR an account you value. Exploiting always comes with the risk of warnings, bans or even permanent account suspensions. Use this at your own risk! |
+| Always use an ALT ACCOUNT! No matter the circumstances, never execute this on your main account OR an account you value. Exploiting always comes with the risk of warnings, bans or even permanent account suspensions. Use this at your own risk! |
 
  `✅` - Supported
  `⚠️` - Unstable

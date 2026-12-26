@@ -1,9 +1,8 @@
 -- rollback dupe https://rathack.gay
--- modified by meimeivro
 
 local script = [==[
-getgenv().target = "PKM"
-getgenv().targetamount = 4
+local target = getgenv().target
+local targetamount = getgenv().targetamount
 local phase, queued = ...
 phase = phase or "merge"
 
@@ -51,14 +50,14 @@ local remotes = replicatedstorage:WaitForChild("Remotes")
 local inventorymove = remotes:WaitForChild("InventoryMove")
 local vendor = remotes:WaitForChild("Vendor")
 local teleportservice = game:GetService("TeleportService")
-local itemprops = replicatedstorage:FindFirstChild("ItemsList"):FindFirstChild(getgenv().target):FindFirstChild("ItemProperties")
+local itemprops = replicatedstorage:FindFirstChild("ItemsList"):FindFirstChild(target):FindFirstChild("ItemProperties")
 local stacksize = tonumber(itemprops:GetAttribute("StackSize"))
 task.wait(0.5)
 
 if phase == "merge" then
     local moved = 0
     while true do
-        local vitem = vault:FindFirstChild(getgenv().target)
+        local vitem = vault:FindFirstChild(target)
         if not vitem then break end
         local vamt = tonumber(vitem:GetAttribute("Amount")) or 0
         local placed = false
@@ -66,7 +65,7 @@ if phase == "merge" then
             for _, f in pairs(inventory:GetDescendants()) do
                 if f.Name == "Inventory" and f.Parent.Name ~= "Bandoiler" then
                     for _, item in pairs(f:GetChildren()) do
-                        if item.Name == getgenv().target and (tonumber(item:GetAttribute("Amount")) or 0) + vamt <= stacksize then
+                        if item.Name == target and (tonumber(item:GetAttribute("Amount")) or 0) + vamt <= stacksize then
                             local fromfolder, fromslot = vitem.Parent, vitem:GetAttribute("Slot")
                             local tofolder, toslot = item.Parent, item:GetAttribute("Slot")
                             inventorymove:FireServer(fromslot, toslot, fromfolder, tofolder)
@@ -103,17 +102,17 @@ if phase == "merge" then
             moved += vamt > 0 and vamt or 1
         end
     end
-    print("merged", moved, getgenv().target)
+    print("merged", moved, target)
 
     local total = 0
     for _, d in pairs(inventory:GetDescendants()) do
-        if d.Name == getgenv().target then total += tonumber(d:GetAttribute("Amount")) or 1 end
+        if d.Name == target then total += tonumber(d:GetAttribute("Amount")) or 1 end
     end
     for _, c in pairs(vault:GetChildren()) do
-        if c.Name == getgenv().target then total += tonumber(c:GetAttribute("Amount")) or 1 end
+        if c.Name == target then total += tonumber(c:GetAttribute("Amount")) or 1 end
     end
     print("total", total)
-    if getgenv().targetamount > 0 and total >= getgenv().targetamount then
+    if targetamount > 0 and total >= targetamount then
         print("done")
         return
     end
@@ -189,18 +188,18 @@ local nextphase = "deposit"
 if phase == "deposit" then
     local total = 0
     for _, d in pairs(inventory:GetDescendants()) do
-        if d.Name == getgenv().target then total += tonumber(d:GetAttribute("Amount")) or 1 end
+        if d.Name == target then total += tonumber(d:GetAttribute("Amount")) or 1 end
     end
     for _, c in pairs(vault:GetChildren()) do
-        if c.Name == getgenv().target then total += tonumber(c:GetAttribute("Amount")) or 1 end
+        if c.Name == target then total += tonumber(c:GetAttribute("Amount")) or 1 end
     end
-    local need = getgenv().targetamount > 0 and getgenv().targetamount - total or nil
+    local need = targetamount > 0 and targetamount - total or nil
 
     local moved = 0
     for _, f in pairs(inventory:GetDescendants()) do
         if f.Name == "Inventory" then
             for _, item in pairs(f:GetChildren()) do
-                if item.Name == getgenv().target and (not need or moved < need) then
+                if item.Name == target and (not need or moved < need) then
                     local cap, prefix = 0
                     for k, v in pairs(vault:GetAttributes()) do
                         if type(v) == "number" then cap, prefix = v, k break end
@@ -232,7 +231,7 @@ if phase == "deposit" then
             end
         end
     end
-    print("deposited", moved, getgenv().target)
+    print("deposited", moved, target)
 
     for i = 1, 5 do
         local folder = lastnode:FindFirstChild("Inventory")

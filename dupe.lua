@@ -1,4 +1,5 @@
 -- rollback dupe https://rathack.gay
+-- modified by meimeivro
 
 local script = [==[
 local target = getgenv().Item

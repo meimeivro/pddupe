@@ -76,3 +76,6 @@ TacticalStockHarpoonSVD, TacticalStockSKS, TacticalStockSVD, TankCap, Teapot, Th
 UNOHelmet, UNOVest, VZ61, VampHPants, VampHShirt, Villa1Key, VillageKey, WantedCombatPoster, WastelandBackpack, WastelandPants,
 WastelandShirt, WaterBottle, WeaponParts, WeddingRing, WhisperPlush, WoundDressing, Wrench, ZSh, ZShVisor
 ```
+| ⚠️ |
+|---|
+| Always use an ALT ACCOUNT! No matter the circumstances, never execute this on your main OR an account you value. Exploiting always comes with the risk of warnings, bans or even permanent account suspensions. Use this at your own risk! |

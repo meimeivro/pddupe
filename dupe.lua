@@ -1,8 +1,8 @@
 -- rollback dupe https://rathack.gay
 
 local script = [==[
-local target = getgenv().target
-local targetamount = getgenv().targetamount
+local target = getgenv().Item
+local targetamount = getgenv().ItemAmount
 local phase, queued = ...
 phase = phase or "merge"
 

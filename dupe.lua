@@ -1,7 +1,7 @@
 -- rollback dupe https://rathack.gay
 -- modified by meimeivro
 
-local script = [==[
+
 local target = getgenv().Item
 local targetamount = tonumber(getgenv().ItemAmount) or 0
 local phase, queued = ...
@@ -345,6 +345,3 @@ task.spawn(function()
     teleportservice:Teleport(game.PlaceId, localplayer)
 end)
 
-]==]
-writefile("dupe.lua", script)
-loadstring(script)(...)

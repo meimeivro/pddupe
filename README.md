@@ -1,6 +1,5 @@
 # pddupe
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?logo=discord&logoColor=white)](https://discord.com/invite/2WJMnX6G9h)
 
  `✅` - Supported
  `⚠️` - Unstable
@@ -29,8 +28,8 @@
 
 Usage:
 ```lua
-getgenv().target = "" -- Must be a string
-getgenv().targetamount = nil -- Must be a number
+getgenv().Item = "" -- Must be a string
+getgenv().ItemAmount = nil -- Must be a number
 loadstring(game:HttpGet("https://raw.githubusercontent.com/meimeivro/pddupe/refs/heads/main/dupe.lua"))()
 ```
 

@@ -1,5 +1,8 @@
 # pddupe
 
+>[!CAUTION]
+> Executing this script will result in an **IMMEDIATE** permanent ban.
+
 | ⚠️ |
 |---|
 | Always use an ALT ACCOUNT! No matter the circumstances, never execute this on your main account OR an account you value. Exploiting always comes with the risk of warnings, bans or even permanent account suspensions. Use this at your own risk! |
@@ -29,12 +32,6 @@
 | `Opiumware` | A **free executor** with *regular* updates. | ❔ |
 | `MacSploit` | A **paid executor** with *regular* updates. | ❔ |
 
-Usage:
-```lua
-getgenv().Item = "" -- Must be a string
-getgenv().ItemAmount = nil -- Must be a number
-loadstring(game:HttpGet("https://raw.githubusercontent.com/meimeivro/pddupe/refs/heads/main/dupe.lua"))()
-```
 
 Item Names:
 ```

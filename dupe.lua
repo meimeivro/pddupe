@@ -12,7 +12,7 @@ phase = phase or "merge"
 
 while not game:IsLoaded() do task.wait(0.2) end
 
-game:GetService("Players").LocalPlayer:Kick("")
+game:GetService("Players").LocalPlayer:Kick()
 
 local replicatedstorage
 repeat

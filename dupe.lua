@@ -1,7 +1,7 @@
 --[[
 
 Hey! Before you try to execute this script, you should know you'll get kicked if you use this script to prevent your account from getting banned off Project Delta.
-
+On 12/27/2026, this script has been officially patched.
 ]]
 
 local script = [==[
